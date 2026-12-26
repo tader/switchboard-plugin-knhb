@@ -3,12 +3,223 @@
   "name": "KNHB Match Center",
   "version": "0.2.0",
   "description": "Personal matches, referee duties, favorite teams and historical results from KNHB Match Center.",
-  "main": "index.js",
+  "main": "isolated.js",
   "icon": "icon.svg",
-  "settings": [
-    {
-      "key": "browserPath",
-      "label": "Chrome or Edge executable (optional)"
-    }
-  ]
+  "modules": [
+    "lib/api.js",
+    "lib/matches.js"
+  ],
+  "apiReference": "openapi.json",
+  "permissions": {
+    "version": 1,
+    "required": [
+      {
+        "type": "storage"
+      },
+      {
+        "type": "network.http",
+        "rules": [
+          {
+            "handler": "request",
+            "origin": "https://app.hockeyweerelt.nl",
+            "path": "/device/register",
+            "methods": [
+              "POST"
+            ],
+            "headers": [
+              "accept",
+              "x-requested-with"
+            ]
+          },
+          {
+            "handler": "request",
+            "origin": "https://app.hockeyweerelt.nl",
+            "path": "/clubs",
+            "methods": [
+              "GET"
+            ],
+            "headers": [
+              "accept",
+              "x-requested-with",
+              "x-hapi-authorization",
+              "x-hapi-timestamp",
+              "x-hapi-signature",
+              "x-hapi-version"
+            ]
+          },
+          {
+            "handler": "request",
+            "origin": "https://app.hockeyweerelt.nl",
+            "path": "/clubs/{slug}",
+            "methods": [
+              "GET"
+            ],
+            "headers": [
+              "accept",
+              "x-requested-with",
+              "x-hapi-authorization",
+              "x-hapi-timestamp",
+              "x-hapi-signature",
+              "x-hapi-version"
+            ]
+          },
+          {
+            "handler": "request",
+            "origin": "https://app.hockeyweerelt.nl",
+            "path": "/matches/{id}",
+            "methods": [
+              "GET"
+            ],
+            "headers": [
+              "accept",
+              "x-requested-with",
+              "x-hapi-authorization",
+              "x-hapi-timestamp",
+              "x-hapi-signature",
+              "x-hapi-version"
+            ]
+          },
+          {
+            "handler": "request",
+            "origin": "https://app.hockeyweerelt.nl",
+            "path": "/poules/{id}/teams/{id}",
+            "methods": [
+              "GET"
+            ],
+            "headers": [
+              "accept",
+              "x-requested-with",
+              "x-hapi-authorization",
+              "x-hapi-timestamp",
+              "x-hapi-signature",
+              "x-hapi-version"
+            ]
+          },
+          {
+            "handler": "request",
+            "origin": "https://app.hockeyweerelt.nl",
+            "path": "/favorites/defaults",
+            "methods": [
+              "GET"
+            ],
+            "headers": [
+              "accept",
+              "x-requested-with",
+              "x-hapi-authorization",
+              "x-hapi-timestamp",
+              "x-hapi-signature",
+              "x-hapi-version"
+            ]
+          },
+          {
+            "handler": "request",
+            "origin": "https://app.hockeyweerelt.nl",
+            "path": "/favorites/defaults/matches",
+            "methods": [
+              "GET"
+            ],
+            "headers": [
+              "accept",
+              "x-requested-with",
+              "x-hapi-authorization",
+              "x-hapi-timestamp",
+              "x-hapi-signature",
+              "x-hapi-version"
+            ]
+          }
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "feature": "session",
+        "reason": "Enable personal matches and favorites using the KNHB session",
+        "grants": [
+          {
+            "type": "secrets.read",
+            "name": "session"
+          },
+          {
+            "type": "network.http",
+            "rules": [
+              {
+                "handler": "request",
+                "origin": "https://app.hockeyweerelt.nl",
+                "path": "/my-matches",
+                "methods": [
+                  "GET"
+                ],
+                "headers": [
+                  "accept",
+                  "x-requested-with",
+                  "x-hapi-authorization",
+                  "x-hapi-timestamp",
+                  "x-hapi-signature",
+                  "x-hapi-version",
+                  "authorization"
+                ]
+              },
+              {
+                "handler": "request",
+                "origin": "https://app.hockeyweerelt.nl",
+                "path": "/favorites",
+                "methods": [
+                  "GET"
+                ],
+                "headers": [
+                  "accept",
+                  "x-requested-with",
+                  "x-hapi-authorization",
+                  "x-hapi-timestamp",
+                  "x-hapi-signature",
+                  "x-hapi-version",
+                  "authorization"
+                ]
+              },
+              {
+                "handler": "request",
+                "origin": "https://login.hockeyweerelt.nl",
+                "path": "/.well-known/jwks.json",
+                "methods": [
+                  "GET"
+                ],
+                "headers": []
+              },
+              {
+                "handler": "request",
+                "origin": "https://login.hockeyweerelt.nl",
+                "path": "/oauth/token",
+                "methods": [
+                  "POST"
+                ],
+                "headers": [],
+                "form": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "feature": "browser",
+        "reason": "Sign in with KNHB in a managed browser (requires session access)",
+        "grants": [
+          {
+            "type": "browser",
+            "mode": "interactive",
+            "start": "https://www.knhb.nl/match-center",
+            "complete": "/match-center",
+            "oidc": {
+              "secret": "session",
+              "issuer": "https://login.hockeyweerelt.nl",
+              "clientIds": [
+                "019cbe35-3790-71c0-952e-f8e8c1b0133d",
+                "019cbe33-d952-72b3-af89-653b35f430c7",
+                "019cbe36-4532-72c5-ae7e-529020273d0d"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
 }
