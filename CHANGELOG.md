@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0](https://github.com/tader/switchboard-plugin-knhb/compare/v0.2.0...v1.0.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* separate public Match Center access from personal sessions ([#10](https://github.com/tader/switchboard-plugin-knhb/issues/10))
+
+### Features
+
+* separate public Match Center access from personal sessions ([#10](https://github.com/tader/switchboard-plugin-knhb/issues/10)) ([79a659c](https://github.com/tader/switchboard-plugin-knhb/commit/79a659c71340b8319c018ee8c90bea8fe4196d28))
+
 ## [0.2.0](https://github.com/tader/switchboard-plugin-knhb/compare/v0.1.0...v0.2.0) (2026-10-27)
 
 
