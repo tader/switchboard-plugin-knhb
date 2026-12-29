@@ -1,7 +1,7 @@
 {
   "id": "knhb",
   "name": "KNHB Match Center",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Personal matches, referee duties, favorite teams and historical results from KNHB Match Center.",
   "main": "index.js",
   "icon": "icon.svg",

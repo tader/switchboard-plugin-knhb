@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/tader/switchboard-plugin-knhb/compare/v1.0.0...v2.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#12](https://github.com/tader/switchboard-plugin-knhb/issues/12))
+
+### Features
+
+* restore the classic plugin implementation for the pre-isolation runtime ([#12](https://github.com/tader/switchboard-plugin-knhb/issues/12)) ([46a9362](https://github.com/tader/switchboard-plugin-knhb/commit/46a936210fdf25d5ec809a1747108fb0c124be43))
+
 ## [1.0.0](https://github.com/tader/switchboard-plugin-knhb/compare/v0.2.0...v1.0.0) (2026-12-26)
 
 
