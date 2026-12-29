@@ -5,21 +5,11 @@ services: [knhb]
 
 # Connecting KNHB Match Center
 
-This version runs in Switchboard’s isolated plugin runtime. Create a new connection if you used the previous adapter. The old connection cannot supply credentials to the isolated plugin.
+Add a KNHB Match Center connection and choose **Sign in with KNHB**. A separate Chrome or Edge window opens **on the computer running Switchboard**. Click **Inloggen**, sign in to your KNHB account and return to Match Center. Leave the page open until Switchboard finishes. Your usual browser profile is not used.
 
-## Public access
+Administrators can set an executable path in the plugin’s `browserPath` setting. Browser sign-in needs a desktop session and a Switchboard version supporting browser pairing. On remote/headless servers or older versions, use session import below.
 
-Choose **Local connection** and leave the personal feature off. You can discover clubs, teams, schedules, results and default favorites. Switchboard registers a device on your first public request. No personal session or browser is needed.
-
-## Personal matches
-
-An administrator must approve session access. This allows the plugin to read your ID and refresh tokens. Choose one of the following methods and enable **Enable personal matches and favorites using the KNHB session**.
-
-### Browser sign-in
-
-This also requires separate approval for browser access. Choose **Sign in with KNHB** and accept the browser network warning. Browser redirects and page resources can contact local and internet destinations. A separate browser profile opens on the computer running Switchboard. Click **Inloggen**, sign in and return to Match Center. Leave the page open until Switchboard finishes. If you have no desktop access on that machine, use session import.
-
-### Session import
+## Session import
 
 1. In your own browser, open <https://www.knhb.nl/match-center#/> and sign in with **Inloggen**.
 2. After returning to Match Center, open the browser’s developer tools. On the **Console** tab, run this expression yourself. Inspect it first: it copies only the KNHB sign-in record to your clipboard. Browser self-paste protections may apply; do not disable protections for scripts you do not understand.
@@ -38,13 +28,14 @@ copy(JSON.stringify((() => {
   }
   throw Error('Sign in to KNHB and return to Match Center first');
 })()));
-console.info('KNHB session copied to the clipboard. Paste it only into Switchboard, then clear the clipboard.');
 ```
 
-3. In Switchboard choose **Local connection**, enable personal access, paste into **Share session with this plugin**, and connect. Clear the clipboard afterwards. Do not send the value to an agent or another person.
+3. In Switchboard choose **Import signed-in KNHB session**, paste into the secret field, and connect. Clear the clipboard afterwards. Do not send the value to an agent or another person.
 
-## Session lifetime and limits
+Switchboard verifies the ID token against KNHB’s signing keys, issuer, known website client audience and expiry, registers a separate device, and checks access to the personal match feed before saving. It drops the submitted JSON field and stores only the required authentication credentials. Refresh is attempted when a refresh token is available. KNHB may expire or revoke sessions; reconnect when requested. Reimport a newly signed-in session if refresh is not available for your account.
 
-Switchboard saves the original session with the connection. The plugin checks the token signature, issuer, website client, expiration and personal feed on the first personal request. Renewed credentials are encrypted using the original session and stored in private per-connection storage, outside managed backups. After restoring a backup or if access expires, sign in again or import a fresh session.
+## Public access
 
-Responses larger than 256 KiB and slow requests can fail. Try a more specific operation. Filters apply after retrieval, so a large upstream feed may still exceed the limit. If KNHB rate limits requests, wait before retrying.
+Choose **Public match data** to discover clubs, teams, competition schedules and results without a personal account. Public curated favorites are KNHB’s defaults. Sign in to retrieve your own favorites, matches and account-specific duties.
+
+If KNHB responds with HTTP 429, wait before retrying and respect any `Retry-After` header. Avoid repeated connect attempts or polling data rapidly.
